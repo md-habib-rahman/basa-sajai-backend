@@ -4,6 +4,7 @@ import {
   createOrder,
   updateOrder,
   updateOrderStatus,
+  updateConsignmentId,
   deleteOrder,
   sendToSteadfast,
   syncSteadfast,
@@ -18,8 +19,8 @@ router.use(requireAuth, requireRoles("ADMIN", "SUPER_ADMIN"));
 router.get("/", getOrders);
 router.post("/", createOrder);
 router.put("/:id", updateOrder);
-// router.patch("/:id/status", updateStatus);
 router.patch("/:id/status", updateOrderStatus);
+router.patch("/:id/consignment", updateConsignmentId);
 router.delete("/:id", deleteOrder);
 router.post("/:id/send-to-steadfast", sendToSteadfast);
 router.post("/:id/sync-steadfast", syncSteadfast);

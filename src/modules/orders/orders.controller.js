@@ -82,6 +82,22 @@ export const updateOrderStatus = async (req, res, next) => {
   }
 };
 
+export const updateConsignmentId = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const { consignmentId } = req.body;
+
+    const updatedOrder = await orderService.setConsignmentId(id, consignmentId);
+
+    res.json({
+      success: true,
+      data: updatedOrder,
+    });
+  } catch (err) {
+    next(err);
+  }
+};
+
 export const deleteOrder = async (req, res, next) => {
   try {
     const { id } = req.params;

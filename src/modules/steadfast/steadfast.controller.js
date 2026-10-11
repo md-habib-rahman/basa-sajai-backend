@@ -73,6 +73,8 @@ export const steadfastController = {
         },
       });
 
+  
+
       // ---------------------------------------------------------
       // 4. Log Webhook
       // ---------------------------------------------------------
@@ -102,8 +104,8 @@ export const steadfastController = {
       // ---------------------------------------------------------
 
       if (!order) {
-        return res.status(404).json({
-          success: false,
+        return res.status(200).json({
+          success: true,
           message: "Callback logged, but no matching order found",
         });
       }

@@ -208,13 +208,14 @@ model CourierWebhookLog {
 }
 
 model OrderItem {
-    id        String @id @default(cuid())
-    orderId   String
-    productId String
-    title     String
-    quantity  Int    @default(1)
-    unitPrice Float  @default(0)
-    total     Float  @default(0)
+    id           String @id @default(cuid())
+    orderId      String
+    productId    String
+    title        String
+    quantity     Int    @default(1)
+    unitPrice    Float  @default(0)
+    total        Float  @default(0)
+    itemDiscount Float  @default(0)
 
     order   Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
     product Product @relation(fields: [productId], references: [id])
