@@ -12,6 +12,7 @@ import bankRoutes from "./modules/bank/bank.routes.js";
 import steadfastRoutes from "./modules/steadfast/steadfast.routes.js";
 import dashboardRoutes from "./modules/dashboard/dashboard.route.js";
 import reportsRoutes from "./modules/reports/reports.routes.js";
+import fraudCheckRoutes from "./modules/fraud-check/fraudCheck.routes.js";
 
 // Express Module Registration
 
@@ -42,6 +43,7 @@ app.use("/api/bank", bankRoutes);
 app.use("/api/steadfast", steadfastRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/reports", reportsRoutes);
+app.use("/api/fraud-check", fraudCheckRoutes);
 
 // 5. Health Check Route
 app.get("/health", (req, res) => {
