@@ -173,6 +173,7 @@ model Order {
     actualReceivedAmount Float?
     status               OrderStatus @default(PENDING)
     notes                String?
+    referenceImages      String[]    @default([])
     createdAt            DateTime    @default(now())
     updatedAt            DateTime    @updatedAt
     deletedAt            DateTime?
